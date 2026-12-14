@@ -42,8 +42,6 @@ public final class BedrockTweaksConfig {
 
     public static final PrinterConfigOptions.BooleanOption ENABLED =
             bool("bedrockMinerEnabled", false, "Master switch: turn the bedrock miner on.");
-    public static final PrinterConfigOptions.BooleanOption DISABLE =
-            bool("bedrockMinerDisable", false, "Turn the merged bedrock miner off.");
     public static final PrinterConfigOptions.BooleanOption FAST =
             bool("bedrockMinerFast", false, "Use the faster task pacing.");
     public static final PrinterConfigOptions.BooleanOption DEBUG =
@@ -59,7 +57,7 @@ public final class BedrockTweaksConfig {
                     "Named regions the miner works on. One region name per line.");
 
     public static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
-            ENABLED, DISABLE, FAST, DEBUG, LIMIT_MAX, BLOCK_WHITELIST, REGIONS);
+            ENABLED, FAST, DEBUG, LIMIT_MAX, BLOCK_WHITELIST, REGIONS);
 
     private static Config pojo() {
         try {
@@ -76,7 +74,6 @@ public final class BedrockTweaksConfig {
             return;
         }
         ENABLED.setBooleanValue(com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance().isRunning());
-        DISABLE.setBooleanValue(c.disable);
         FAST.setBooleanValue(c.fast);
         DEBUG.setBooleanValue(c.debug);
         LIMIT_MAX.setIntegerValue(c.limitMax);
@@ -105,15 +102,13 @@ public final class BedrockTweaksConfig {
         }
         syncRunning();
         List<String> whitelist = BLOCK_WHITELIST.getStrings();
-        boolean dirty = c.disable != DISABLE.getBooleanValue()
-                || c.fast != FAST.getBooleanValue()
+        boolean dirty = c.fast != FAST.getBooleanValue()
                 || c.debug != DEBUG.getBooleanValue()
                 || c.limitMax != LIMIT_MAX.getIntegerValue()
                 || !c.blockWhitelist.equals(whitelist);
         if (!dirty) {
             return;
         }
-        c.disable = DISABLE.getBooleanValue();
         c.fast = FAST.getBooleanValue();
         c.debug = DEBUG.getBooleanValue();
         c.limitMax = LIMIT_MAX.getIntegerValue();

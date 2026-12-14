@@ -21,7 +21,6 @@ public class CommandManager {
         commands.add(new BehaviorCommand());
         commands.add(new DebugCommand());
         commands.add(new TaskCommand());
-        commands.add(new DisableCommand());
         commands.add(new DisableEmptyHandSwitchToggleCommand());
     }
 

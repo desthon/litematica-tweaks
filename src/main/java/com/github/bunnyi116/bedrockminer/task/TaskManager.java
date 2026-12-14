@@ -48,7 +48,7 @@ public class TaskManager {
         if (!gameVariableIsValid()) {
             return;
         }
-        if (Config.getInstance().disable || !this.isRunning()) {
+        if (!this.isRunning()) {
             return;
         }
         if (this.pendingBlockTasks.isEmpty() && this.pendingRegionTasks.isEmpty() && Config.getInstance().ranges.isEmpty()) {
@@ -324,7 +324,7 @@ public class TaskManager {
     }
 
     public void addBlockTask(ClientLevel world, BlockPos pos, Block block) {
-        if (Config.getInstance().disable || !isRunning()) {
+        if (!isRunning()) {
             return;
         }
         if (!isAllowExecutionEnvironment(true)) {
@@ -403,7 +403,7 @@ public class TaskManager {
     }
 
     public void switchToggle(@Nullable Block block) {
-        if (Config.getInstance().disable || !Config.getInstance().isAllowBlock(block))
+        if (!Config.getInstance().isAllowBlock(block))
             return;
         this.switchToggle();
     }

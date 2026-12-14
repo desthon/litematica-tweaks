@@ -13,7 +13,6 @@ import java.util.List;
 
 public class Config {
     public boolean disableEmptyHandSwitchToggle = false;
-    public boolean disable = false;
     public boolean debug = false;
     public boolean fast = true;
     public boolean simpleMode = false;

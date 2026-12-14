@@ -31,18 +31,6 @@ public class HotkeysCallback {
             return true;
         }
 
-        if (key == Configs.Hotkeys.BEDROCK_TRIGGER.getKeybind()) {
-            com.github.bunnyi116.bedrockminer.config.Config config =
-                    com.github.bunnyi116.bedrockminer.config.Config.getInstance();
-            var manager = com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance();
-            for (com.github.bunnyi116.bedrockminer.task.TaskRegion region : config.ranges) {
-                manager.getPendingRegionTasks().add(region);
-            }
-            manager.setRunning(true);
-            me.aleksilassila.litematica.printer.tweaks.BedrockTweaksConfig.ENABLED.setBooleanValue(true);
-            return true;
-        }
-
         if (key == Configs.Hotkeys.SYNC_INVENTORY.getKeybind()) {
             me.aleksilassila.litematica.printer.runtime.RuntimeAccess.get().containerSync().toggle();
             return true;

@@ -96,7 +96,7 @@ public class TweaksUi extends GuiConfigsBase {
                         new Group(I18n.of("tweaks.group.bedrockSwitch").getName().getString(),
                                 List.of(BedrockTweaksConfig.ENABLED)),
                         new Group(I18n.of("tweaks.group.bedrockTrigger").getName().getString(),
-                                List.of(BedrockTweaksConfig.DISABLE, BedrockTweaksConfig.FAST,
+                                List.of(BedrockTweaksConfig.FAST,
                                         BedrockTweaksConfig.DEBUG, BedrockTweaksConfig.LIMIT_MAX)),
                         new Group(I18n.of("tweaks.group.bedrockTargets").getName().getString(),
                                 List.of(BedrockTweaksConfig.BLOCK_WHITELIST, BedrockTweaksConfig.REGIONS)));

@@ -20,13 +20,13 @@ public class TaskManager {
     }
 
     public void onTick() {
-        if (!this.enabled || this.config.disable) {
+        if (!this.enabled) {
             return;
         }
     }
 
     public void addTask(ClientLevel world, Block block, BlockPos pos) {
-        if (!this.enabled || this.config.disable) {
+        if (!this.enabled) {
             return;
         }
         this.tasks.add(new Task(world, block, pos));
