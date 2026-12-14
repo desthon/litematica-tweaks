@@ -68,6 +68,13 @@ public final class AutoIgniteConfig {
 
     public static final PrinterConfigOptions.BooleanOption EQUIVALENT_ENABLED =
             bool("equivalentEnabled", false, "Substitute an equivalent block when the schematic block is not carried.");
+    public static final PrinterConfigOptions.StringListOption EQUIVALENT_FAMILIES =
+            stringList("equivalentFamilies", ImmutableList.of(
+                    "minecraft:slabs", "minecraft:stairs", "minecraft:planks",
+                    "minecraft:walls", "minecraft:fences", "minecraft:wool",
+                    "minecraft:wool_carpets", "minecraft:terracotta", "minecraft:concrete"),
+                    "Block tags treated as interchangeable, one tag id per line.");
+
     public static final PrinterConfigOptions.StringListOption EQUIVALENT_CUSTOM =
             stringList("equivalentCustom", ImmutableList.of(
                     "minecraft:prismarine=minecraft:smooth_stone,minecraft:stone",
@@ -84,6 +91,7 @@ public final class AutoIgniteConfig {
             AUTO_EAT,
             EAT_THRESHOLD,
             EQUIVALENT_ENABLED,
+            EQUIVALENT_FAMILIES,
             EQUIVALENT_CUSTOM);
 
     public static boolean enabled() {
@@ -120,6 +128,10 @@ public final class AutoIgniteConfig {
 
     public static boolean equivalentEnabled() {
         return EQUIVALENT_ENABLED.getBooleanValue();
+    }
+
+    public static java.util.List<String> equivalentFamilies() {
+        return EQUIVALENT_FAMILIES.getStrings();
     }
 
     public static java.util.List<String> equivalentCustom() {

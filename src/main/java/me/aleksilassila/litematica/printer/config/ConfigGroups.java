@@ -218,7 +218,9 @@ final class ConfigGroups {
             Configs.Core.FILL,
             Configs.Core.FLUID,
             Configs.Core.COVER,
-            Configs.Hotkeys.BEDROCK
+            Configs.Hotkeys.BEDROCK,
+            Configs.Hotkeys.BEDROCK_TOGGLE,
+            Configs.Hotkeys.BEDROCK_TRIGGER
         );
     }
 }

@@ -3,7 +3,8 @@ package me.aleksilassila.litematica.printer.tweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,17 +28,9 @@ import java.util.Set;
  * pipeline - comparison, guide selection, item search - sees the substitute.</p>
  */
 public final class BlockEquivalence {
-    /** Tag families treated as interchangeable. */
-    private static final List<TagKey<Block>> FAMILIES = List.of(
-            BlockTags.SLABS,
-            BlockTags.STAIRS,
-            BlockTags.PLANKS,
-            BlockTags.WALLS,
-            BlockTags.FENCES,
-            BlockTags.WOOL,
-            BlockTags.WOOL_CARPETS,
-            BlockTags.TERRACOTTA,
-            BlockTags.CONCRETE);
+    /** Tag families treated as interchangeable, rebuilt when the config strings change. */
+    private static List<TagKey<Block>> families = List.of();
+    private static String familySignature = null;
 
     /** Lazily resolved user map: required block -> candidate substitutes in priority order. */
     private static final Map<Block, List<Block>> CUSTOM = new HashMap<>();
@@ -97,7 +90,7 @@ public final class BlockEquivalence {
                 return candidate;
             }
         }
-        for (TagKey<Block> family : FAMILIES) {
+        for (TagKey<Block> family : families()) {
             if (!target.defaultBlockState().is(family)) {
                 continue;
             }
@@ -111,6 +104,31 @@ public final class BlockEquivalence {
             }
         }
         return null;
+    }
+
+    /** Parses the configured tag ids into tag keys, cached by signature. */
+    private static List<TagKey<Block>> families() {
+        String signature = String.join("\n", AutoIgniteConfig.equivalentFamilies());
+        if (signature.equals(familySignature)) {
+            return families;
+        }
+        familySignature = signature;
+        List<TagKey<Block>> parsed = new ArrayList<>();
+        for (String line : AutoIgniteConfig.equivalentFamilies()) {
+            String id = line.trim();
+            if (id.startsWith("#")) {
+                id = id.substring(1);
+            }
+            if (id.isEmpty()) {
+                continue;
+            }
+            Identifier key = Identifier.tryParse(id.contains(":") ? id : "minecraft:" + id);
+            if (key != null) {
+                parsed.add(TagKey.create(Registries.BLOCK, key));
+            }
+        }
+        families = List.copyOf(parsed);
+        return families;
     }
 
     private static List<Block> customCandidates(Block target) {

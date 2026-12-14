@@ -3,6 +3,9 @@ package me.aleksilassila.litematica.printer.tweaks;
 import com.github.bunnyi116.bedrockminer.config.Config;
 import com.github.bunnyi116.bedrockminer.config.ConfigManager;
 import com.google.common.collect.ImmutableList;
+
+import java.util.ArrayList;
+import java.util.List;
 import fi.dy.masa.malilib.config.IConfigBase;
 import me.aleksilassila.litematica.printer.config.ConfigMetadata;
 import me.aleksilassila.litematica.printer.config.PrinterConfigOptions;
@@ -25,6 +28,12 @@ public final class BedrockTweaksConfig {
         return o;
     }
 
+    private static PrinterConfigOptions.StringListOption stringList(String name, ImmutableList<String> def, String comment) {
+        PrinterConfigOptions.StringListOption option = new PrinterConfigOptions.StringListOption(name, def, comment);
+        ConfigMetadata.register(option, key(name, "name"), key(name, "comment"), () -> true);
+        return option;
+    }
+
     private static PrinterConfigOptions.IntegerOption integer(String name, int def, int min, int max, String comment) {
         PrinterConfigOptions.IntegerOption o = new PrinterConfigOptions.IntegerOption(name, def, min, max, true, comment);
         ConfigMetadata.register(o, key(name, "name"), key(name, "comment"), () -> true);
@@ -40,8 +49,15 @@ public final class BedrockTweaksConfig {
     public static final PrinterConfigOptions.IntegerOption LIMIT_MAX =
             integer("bedrockMinerLimitMax", 10, 1, 100, "Upper bound for concurrent tasks.");
 
+    public static final PrinterConfigOptions.StringListOption BLOCK_WHITELIST =
+            stringList("bedrockMinerWhitelist", ImmutableList.of("minecraft:bedrock"),
+                    "Blocks the miner is allowed to break. One block id per line.");
+    public static final PrinterConfigOptions.StringListOption REGIONS =
+            stringList("bedrockMinerRegions", ImmutableList.of(),
+                    "Named regions the miner works on. One region name per line.");
+
     public static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
-            DISABLE, FAST, DEBUG, LIMIT_MAX);
+            DISABLE, FAST, DEBUG, LIMIT_MAX, BLOCK_WHITELIST, REGIONS);
 
     private static Config pojo() {
         try {
@@ -61,6 +77,12 @@ public final class BedrockTweaksConfig {
         FAST.setBooleanValue(c.fast);
         DEBUG.setBooleanValue(c.debug);
         LIMIT_MAX.setIntegerValue(c.limitMax);
+        BLOCK_WHITELIST.setStrings(c.blockWhitelist);
+        List<String> names = new ArrayList<>();
+        for (com.github.bunnyi116.bedrockminer.task.TaskRegion region : c.ranges) {
+            names.add(region.name);
+        }
+        REGIONS.setStrings(names);
     }
 
     /** options -> POJO, called from the client tick. */
@@ -69,10 +91,12 @@ public final class BedrockTweaksConfig {
         if (c == null) {
             return;
         }
+        List<String> whitelist = BLOCK_WHITELIST.getStrings();
         boolean dirty = c.disable != DISABLE.getBooleanValue()
                 || c.fast != FAST.getBooleanValue()
                 || c.debug != DEBUG.getBooleanValue()
-                || c.limitMax != LIMIT_MAX.getIntegerValue();
+                || c.limitMax != LIMIT_MAX.getIntegerValue()
+                || !c.blockWhitelist.equals(whitelist);
         if (!dirty) {
             return;
         }
@@ -80,6 +104,7 @@ public final class BedrockTweaksConfig {
         c.fast = FAST.getBooleanValue();
         c.debug = DEBUG.getBooleanValue();
         c.limitMax = LIMIT_MAX.getIntegerValue();
+        c.blockWhitelist = new ArrayList<>(whitelist);
         try {
             ConfigManager.getInstance().saveConfig();
         } catch (Throwable t) {

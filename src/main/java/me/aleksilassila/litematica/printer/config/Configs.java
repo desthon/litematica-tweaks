@@ -287,6 +287,10 @@ public class Configs extends ConfigBuilders implements IConfigHandler {
                 .bindConfig(Core.WORK_MODE_TYPE)
                 .setVisible(Core::isSingleMode).build();
         public static final ConfigBooleanHotkeyed BEDROCK = Core.modeToggle("bedrock");
+        public static final ConfigHotkey BEDROCK_TOGGLE = hotkey("bedrockToggle")
+                .defaultStorageString("").build();
+        public static final ConfigHotkey BEDROCK_TRIGGER = hotkey("bedrockTrigger")
+                .defaultStorageString("").build();
 
         public static final ImmutableList<IConfigBase> OPTIONS = ConfigGroups.hotkeysOptions();
     }

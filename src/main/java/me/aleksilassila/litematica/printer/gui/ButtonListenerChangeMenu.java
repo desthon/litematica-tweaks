@@ -13,6 +13,8 @@ public record ButtonListenerChangeMenu(ButtonType type, Screen parent) implement
     public void actionPerformedWithButton(final ButtonBase arg0, final int arg1) {
         if (Objects.requireNonNull(type) == ButtonType.PRINTER_SETTINGS) {
             GuiBase.openGui(new ConfigUi());
+        } else if (type == ButtonType.TWEAKS) {
+            GuiBase.openGui(new me.aleksilassila.litematica.printer.tweaks.TweaksUi(parent));
         }
     }
 }
