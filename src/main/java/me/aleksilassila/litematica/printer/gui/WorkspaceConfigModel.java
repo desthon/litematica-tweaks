@@ -3,6 +3,7 @@ package me.aleksilassila.litematica.printer.gui;
 import fi.dy.masa.malilib.config.IConfigBase;
 import me.aleksilassila.litematica.printer.config.ConfigMetadata;
 import me.aleksilassila.litematica.printer.config.Configs;
+import me.aleksilassila.litematica.printer.tweaks.AutoIgniteConfig;
 import me.aleksilassila.litematica.printer.enums.PrintModeType;
 import me.aleksilassila.litematica.printer.enums.WorkingModeType;
 
@@ -27,7 +28,10 @@ public final class WorkspaceConfigModel {
     public static List<Section> sections(WorkspacePage page, boolean printingDetails) {
         Sections groups = new Sections();
         switch (page) {
-            case WORKBENCH -> workbench(groups, printingDetails);
+            case WORKBENCH -> {
+                groups.add("tweaks", AutoIgniteConfig.OPTIONS);
+                workbench(groups, printingDetails);
+            }
             case PRINT -> {
                 printingCommon(groups);
                 groups.add("printing_details", Configs.Print.OPTIONS);

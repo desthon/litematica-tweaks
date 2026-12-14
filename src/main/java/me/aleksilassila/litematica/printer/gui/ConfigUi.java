@@ -14,6 +14,7 @@ import me.aleksilassila.litematica.printer.I18n;
 import me.aleksilassila.litematica.printer.Reference;
 import me.aleksilassila.litematica.printer.config.ConfigMetadata;
 import me.aleksilassila.litematica.printer.config.Configs;
+import me.aleksilassila.litematica.printer.tweaks.BedrockTweaksConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
@@ -359,7 +360,10 @@ public class ConfigUi extends GuiConfigsBase {
                 case SPECIAL -> Configs.Special.OPTIONS;
                 case PLACEMENT -> Configs.Placement.OPTIONS;
                 case BREAK -> Configs.Break.OPTIONS;
-                case BEDROCK -> Configs.Bedrock.OPTIONS;
+                case BEDROCK -> {
+                    BedrockTweaksConfig.pull();
+                    yield BedrockTweaksConfig.OPTIONS;
+                }
                 case HIGHLIGHT -> Configs.Highlight.OPTIONS;
                 case PRINT -> Configs.Print.OPTIONS;
                 case EXCAVATE -> Configs.Mine.OPTIONS;

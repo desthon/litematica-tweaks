@@ -3,6 +3,7 @@ package me.aleksilassila.litematica.printer.printer;
 import fi.dy.masa.litematica.world.WorldSchematic;
 import lombok.ToString;
 import me.aleksilassila.litematica.printer.enums.BlockMatchResult;
+import me.aleksilassila.litematica.printer.tweaks.BlockEquivalence;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ public class SchematicBlockContext {
         this.schematic = schematic;
         this.blockPos = blockPos;
         this.currentState = level.getBlockState(blockPos);
-        this.requiredState = schematic.getBlockState(blockPos);
+        this.requiredState = BlockEquivalence.resolve(schematic.getBlockState(blockPos), this.currentState);
     }
 
     public SchematicBlockContext offset(Direction direction, int steps) {

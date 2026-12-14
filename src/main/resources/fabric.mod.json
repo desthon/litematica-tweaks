@@ -20,10 +20,12 @@
   "environment": "client",
   "entrypoints": {
     "main": [
-      "me.aleksilassila.litematica.printer.LitematicaPrinterMod"
+      "me.aleksilassila.litematica.printer.LitematicaPrinterMod",
+      "com.github.bunnyi116.bedrockminer.BedrockMiner"
     ],
     "client": [
-      "me.aleksilassila.litematica.printer.LitematicaPrinterMod"
+      "me.aleksilassila.litematica.printer.LitematicaPrinterMod",
+      "me.aleksilassila.litematica.printer.tweaks.LitematicaAutoIgniteMod"
     ],
     "modmenu": [
       "me.aleksilassila.litematica.printer.config.ModMenu"
@@ -33,7 +35,8 @@
     "litematica-printer.core.mixins.json",
     "litematica-printer.litematica.mixins.json",
     "litematica-printer.malilib.mixins.json",
-    "litematica-printer.optional.mixins.json"
+    "litematica-printer.optional.mixins.json",
+    "bedrockminer.mixins.json"
   ],
   "depends": {
     "minecraft": "${minecraft_dependency}",
