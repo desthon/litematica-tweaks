@@ -5,7 +5,8 @@
   "compatibilityLevel": "${compatibility_level}",
   "client": [
     "printer.malilib.MixinAbstractCraftingMenu",
-    "printer.malilib.MixinGuiStringListEdit"
+    "printer.malilib.MixinGuiStringListEdit",
+    "printer.malilib.MixinConfigButtonStringList"
   ],
   "injectors": {
     "defaultRequire": 1

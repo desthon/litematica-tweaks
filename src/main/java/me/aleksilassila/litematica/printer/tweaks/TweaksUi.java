@@ -46,8 +46,6 @@ public class TweaksUi extends GuiConfigsBase {
             x += width + 4;
         }
 
-        this.addPickerButton();
-
         this.addButton(new ButtonGeneric(this.width - 62, this.height - 26, 52, 18,
                 I18n.of("tweaks.done").getName().getString()), (b, mouseButton) -> this.closeGui(true));
     }
@@ -56,53 +54,6 @@ public class TweaksUi extends GuiConfigsBase {
     public void reset() {
         reCreateListWidget();
         this.initGui();
-    }
-
-    /** Adds the search-based picker entry point for the lists that are painful to type. */
-    private void addPickerButton() {
-        if (tab == Tab.AUTOMATION) {
-            return;
-        }
-        int width = 120;
-        ButtonGeneric button = new ButtonGeneric(10, this.height - 26, width, 18,
-                I18n.of(tab == Tab.BEDROCK ? "tweaks.picker.whitelist" : "tweaks.picker.mapping")
-                        .getName().getString());
-        this.addButton(button, (b, mouseButton) -> this.openPicker());
-    }
-
-    private void openPicker() {
-        if (tab == Tab.BEDROCK) {
-            List<String> current = new ArrayList<>(BedrockTweaksConfig.BLOCK_WHITELIST.getStrings());
-            this.openGui(new BlockPickerScreen(current, picks -> {
-                BedrockTweaksConfig.BLOCK_WHITELIST.setStrings(picks);
-                this.reset();
-            }));
-        } else {
-            List<String> current = new ArrayList<>();
-            for (String line : AutoIgniteConfig.EQUIVALENT_CUSTOM.getStrings()) {
-                int split = line.indexOf('=');
-                if (split > 0) {
-                    current.add(line.substring(0, split).trim());
-                    for (String part : line.substring(split + 1).split(",")) {
-                        if (!part.isBlank()) {
-                            current.add(part.trim());
-                        }
-                    }
-                }
-            }
-            this.openGui(new BlockPickerScreen(current, this::applyMapping));
-        }
-    }
-
-    /** First pick becomes the required block, the rest its candidate substitutes. */
-    private void applyMapping(List<String> picks) {
-        if (picks.size() >= 2) {
-            List<String> lines = new ArrayList<>(AutoIgniteConfig.EQUIVALENT_CUSTOM.getStrings());
-            lines.removeIf(line -> line.trim().startsWith(picks.get(0) + "="));
-            lines.add(picks.get(0) + "=" + String.join(",", picks.subList(1, picks.size())));
-            AutoIgniteConfig.EQUIVALENT_CUSTOM.setStrings(lines);
-        }
-        this.reset();
     }
 
     @Override
