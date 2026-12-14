@@ -1,13 +1,13 @@
 package me.aleksilassila.litematica.printer.tweaks;
 
 import fi.dy.masa.malilib.gui.GuiBase;
+import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
+import fi.dy.masa.malilib.gui.interfaces.ITextFieldListener;
 import fi.dy.masa.malilib.render.GuiContext;
 import fi.dy.masa.malilib.render.RenderUtils;
 import me.aleksilassila.litematica.printer.I18n;
 import me.aleksilassila.litematica.printer.utils.PinYinSearchUtils;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -22,30 +22,25 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Search-and-pick screen for block ids. The search field is drawn and driven by hand
- * because malilib's screen base does not render vanilla widgets added to it.
+ * Search-and-pick screen for block ids. The search field is a malilib text field so the
+ * base screen renders it and routes typed characters into it.
  */
 public class BlockPickerScreen extends GuiBase {
     private static final int ROW_HEIGHT = 12;
     private static final int BUTTON_HEIGHT = 18;
-    private static final int KEY_ESCAPE = 256;
-    private static final int KEY_ENTER = 257;
-    private static final int KEY_KP_ENTER = 335;
-    private static final int KEY_BACKSPACE = 259;
-    private static final int KEY_DELETE = 261;
+    private static final int SEARCH_Y = 26;
+    private static final int SEARCH_HEIGHT = 16;
 
     private final Set<String> selected = new LinkedHashSet<>();
     private final Consumer<List<String>> onDone;
     private boolean done;
 
     private String query = "";
-    private boolean searchFocused = true;
     private List<Block> filtered = List.of();
     private int leftScroll;
     private int rightScroll;
 
     private int searchX;
-    private int searchY;
     private int searchWidth;
     private int leftX;
     private int leftWidth;
@@ -64,15 +59,29 @@ public class BlockPickerScreen extends GuiBase {
         super.initGui();
 
         this.searchX = 12;
-        this.searchY = 34;
         this.searchWidth = this.width - 24;
-        this.listY = this.searchY + 26;
+        this.listY = SEARCH_Y + SEARCH_HEIGHT + 20;
         this.listHeight = this.height - this.listY - 42;
 
         this.leftX = 12;
         this.leftWidth = (this.width - 36) / 2;
         this.rightX = this.leftX + this.leftWidth + 12;
         this.rightWidth = this.width - this.rightX - 12;
+
+        GuiTextFieldGeneric search = new GuiTextFieldGeneric(this.searchX, SEARCH_Y,
+                this.searchWidth, SEARCH_HEIGHT, this.font);
+        search.setMaxLength(64);
+        search.setValue(this.query);
+        search.setHint(net.minecraft.network.chat.Component.literal(
+                I18n.of("tweaks.picker.search").getName().getString()));
+        this.addTextField(search, new ITextFieldListener<GuiTextFieldGeneric>() {
+            @Override
+            public boolean onTextChange(GuiTextFieldGeneric field) {
+                BlockPickerScreen.this.query = field.getValue();
+                BlockPickerScreen.this.rebuild();
+                return true;
+            }
+        }).setFocused(true);
 
         int buttonY = this.height - 28;
         int confirmX = this.width - 12 - 60;
@@ -138,8 +147,6 @@ public class BlockPickerScreen extends GuiBase {
 
     @Override
     protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        this.drawSearchBox(ctx);
-
         RenderUtils.drawRect(ctx, this.leftX - 4, this.listY - 4, this.leftWidth + 8, this.listHeight + 8, 0xFF14191C);
         RenderUtils.drawRect(ctx, this.rightX - 4, this.listY - 4, this.rightWidth + 8, this.listHeight + 8, 0xFF14191C);
 
@@ -150,28 +157,6 @@ public class BlockPickerScreen extends GuiBase {
 
         this.drawCandidates(ctx, mouseX, mouseY);
         this.drawSelected(ctx, mouseX, mouseY);
-    }
-
-    private void drawSearchBox(GuiContext ctx) {
-        RenderUtils.drawRect(ctx, this.searchX, this.searchY, this.searchWidth, 18,
-                this.searchFocused ? 0xFF2A3238 : 0xFF1E2429);
-        RenderUtils.drawRect(ctx, this.searchX, this.searchY + 17, this.searchWidth, 1,
-                this.searchFocused ? 0xFF66CCFF : 0xFF3A4248);
-
-        String hint = I18n.of("tweaks.picker.search").getName().getString();
-        if (this.query.isEmpty() && !this.searchFocused) {
-            this.drawString(ctx, hint, this.searchX + 5, this.searchY + 5, 0xFF707070);
-            return;
-        }
-        if (this.query.isEmpty()) {
-            this.drawString(ctx, hint, this.searchX + 5, this.searchY + 5, 0xFF8A8A8A);
-        } else {
-            this.drawString(ctx, this.query, this.searchX + 5, this.searchY + 5, 0xFFFFFFFF);
-        }
-        if (this.searchFocused && (System.currentTimeMillis() / 500) % 2 == 0) {
-            int caretX = this.searchX + 5 + this.getStringWidth(this.query) + 1;
-            RenderUtils.drawRect(ctx, caretX, this.searchY + 4, 1, 10, 0xFFFFFFFF);
-        }
     }
 
     private void drawCandidates(GuiContext ctx, int mouseX, int mouseY) {
@@ -223,13 +208,7 @@ public class BlockPickerScreen extends GuiBase {
         int mouseX = (int) event.x();
         int mouseY = (int) event.y();
 
-        if (this.inside(mouseX, mouseY, this.searchX, this.searchY, this.searchWidth, 18)) {
-            this.searchFocused = true;
-            return true;
-        }
-
         if (this.inside(mouseX, mouseY, this.leftX, this.listY, this.leftWidth, this.listHeight)) {
-            this.searchFocused = false;
             int index = this.leftScroll + (mouseY - this.listY) / ROW_HEIGHT;
             if (index >= 0 && index < this.filtered.size()) {
                 String id = BuiltInRegistries.BLOCK.getKey(this.filtered.get(index)).toString();
@@ -241,7 +220,6 @@ public class BlockPickerScreen extends GuiBase {
         }
 
         if (this.inside(mouseX, mouseY, this.rightX, this.listY, this.rightWidth, this.listHeight)) {
-            this.searchFocused = false;
             int index = this.rightScroll + (mouseY - this.listY) / ROW_HEIGHT;
             List<String> picks = new ArrayList<>(this.selected);
             if (index >= 0 && index < picks.size()) {
@@ -251,42 +229,6 @@ public class BlockPickerScreen extends GuiBase {
         }
 
         return super.onMouseClicked(event, doubleClick);
-    }
-
-    @Override
-    public boolean charTyped(CharacterEvent event) {
-        if (this.searchFocused && event.isAllowedChatCharacter()) {
-            this.query += event.codepointAsString();
-            this.rebuild();
-            return true;
-        }
-        return super.charTyped(event);
-    }
-
-    @Override
-    public boolean keyPressed(KeyEvent event) {
-        if (event.key() == KEY_ESCAPE) {
-            this.done = true;
-            this.closeGui(true);
-            return true;
-        }
-        if (event.key() == KEY_ENTER || event.key() == KEY_KP_ENTER) {
-            this.confirm();
-            return true;
-        }
-        if (this.searchFocused) {
-            if (event.key() == KEY_BACKSPACE && !this.query.isEmpty()) {
-                this.query = this.query.substring(0, this.query.length() - 1);
-                this.rebuild();
-                return true;
-            }
-            if (event.key() == KEY_DELETE) {
-                this.query = "";
-                this.rebuild();
-                return true;
-            }
-        }
-        return super.keyPressed(event);
     }
 
     @Override
@@ -303,12 +245,6 @@ public class BlockPickerScreen extends GuiBase {
 
     private static int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
-    }
-
-    @Override
-    public void closeGui(boolean reopenParent) {
-        // Esc and the title bar close without committing, matching every other list editor.
-        super.closeGui(reopenParent);
     }
 
     public List<String> picked() {
