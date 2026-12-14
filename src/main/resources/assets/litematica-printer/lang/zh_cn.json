@@ -525,7 +525,7 @@
   "litematica-printer.tweaks.group.autoIgnite": "自动点火",
   "litematica-printer.tweaks.group.autoExtinguish": "自动灭火",
   "litematica-printer.tweaks.group.autoEat": "自动进食",
-  "litematica-printer.tweaks.picker.search": "搜索方块（支持中文名与拼音）",
+  "litematica-printer.tweaks.picker.search": "搜索方块：输入 id、中文名或拼音",
   "litematica-printer.tweaks.picker.candidates": "候选方块（点击加入或移除）",
   "litematica-printer.tweaks.picker.selected": "已选（点击移除）",
   "litematica-printer.tweaks.picker.clear": "清空已选",
@@ -540,5 +540,8 @@
   "litematica-printer.config.bedrockToggle.name": "破基岩开关",
   "litematica-printer.config.bedrockToggle.comment": "按下切换破基岩运行状态",
   "litematica-printer.config.bedrockTrigger.name": "破基岩触发",
-  "litematica-printer.config.bedrockTrigger.comment": "按下把配置里的区域全部加入任务并开始"
+  "litematica-printer.config.bedrockTrigger.comment": "按下把配置里的区域全部加入任务并开始",
+  "litematica-printer.tweaks.picker.cancel": "取消",
+  "litematica-printer.tweaks.picker.confirm": "确定",
+  "litematica-printer.tweaks.picker.empty": "还没有选中任何方块"
 }

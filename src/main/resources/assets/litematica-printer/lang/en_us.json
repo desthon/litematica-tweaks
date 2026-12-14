@@ -525,7 +525,7 @@
   "litematica-printer.tweaks.group.autoIgnite": "Auto ignite",
   "litematica-printer.tweaks.group.autoExtinguish": "Auto extinguish",
   "litematica-printer.tweaks.group.autoEat": "Auto eat",
-  "litematica-printer.tweaks.picker.search": "Search blocks by name, id or pinyin",
+  "litematica-printer.tweaks.picker.search": "Search by id, name or pinyin",
   "litematica-printer.tweaks.picker.candidates": "Candidates (click to add or remove)",
   "litematica-printer.tweaks.picker.selected": "Selected (click to remove)",
   "litematica-printer.tweaks.picker.clear": "Clear",
@@ -540,5 +540,8 @@
   "litematica-printer.config.bedrockToggle.name": "Bedrock toggle",
   "litematica-printer.config.bedrockToggle.comment": "Press to toggle the bedrock miner",
   "litematica-printer.config.bedrockTrigger.name": "Bedrock trigger",
-  "litematica-printer.config.bedrockTrigger.comment": "Press to queue every configured region and start"
+  "litematica-printer.config.bedrockTrigger.comment": "Press to queue every configured region and start",
+  "litematica-printer.tweaks.picker.cancel": "Cancel",
+  "litematica-printer.tweaks.picker.confirm": "Confirm",
+  "litematica-printer.tweaks.picker.empty": "Nothing picked yet"
 }
