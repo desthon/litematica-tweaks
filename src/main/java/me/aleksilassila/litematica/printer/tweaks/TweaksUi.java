@@ -30,6 +30,9 @@ public class TweaksUi extends GuiConfigsBase {
     @Override
     public void initGui() {
         super.initGui();
+        if (tab == Tab.BEDROCK) {
+            BedrockTweaksConfig.pull();
+        }
 
         int x = 10;
         int y = 26;
@@ -90,6 +93,8 @@ public class TweaksUi extends GuiConfigsBase {
         public List<Group> groups() {
             return switch (this) {
                 case BEDROCK -> List.of(
+                        new Group(I18n.of("tweaks.group.bedrockSwitch").getName().getString(),
+                                List.of(BedrockTweaksConfig.ENABLED)),
                         new Group(I18n.of("tweaks.group.bedrockTrigger").getName().getString(),
                                 List.of(BedrockTweaksConfig.DISABLE, BedrockTweaksConfig.FAST,
                                         BedrockTweaksConfig.DEBUG, BedrockTweaksConfig.LIMIT_MAX)),

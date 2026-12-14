@@ -24,7 +24,10 @@ public class HotkeysCallback {
         }
 
         if (key == Configs.Hotkeys.BEDROCK_TOGGLE.getKeybind()) {
-            com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance().switchToggle();
+            var manager = com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance();
+            manager.switchToggle();
+            me.aleksilassila.litematica.printer.tweaks.BedrockTweaksConfig.ENABLED
+                    .setBooleanValue(manager.isRunning());
             return true;
         }
 
@@ -36,6 +39,7 @@ public class HotkeysCallback {
                 manager.getPendingRegionTasks().add(region);
             }
             manager.setRunning(true);
+            me.aleksilassila.litematica.printer.tweaks.BedrockTweaksConfig.ENABLED.setBooleanValue(true);
             return true;
         }
 

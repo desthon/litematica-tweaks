@@ -543,5 +543,8 @@
   "litematica-printer.config.bedrockTrigger.comment": "按下把配置里的区域全部加入任务并开始",
   "litematica-printer.tweaks.picker.cancel": "取消",
   "litematica-printer.tweaks.picker.confirm": "确定",
-  "litematica-printer.tweaks.picker.empty": "还没有选中任何方块"
+  "litematica-printer.tweaks.picker.empty": "还没有选中任何方块",
+  "litematica-printer.tweaks.group.bedrockSwitch": "总开关",
+  "litematica-printer.config.bedrockMinerEnabled.name": "启用破基岩",
+  "litematica-printer.config.bedrockMinerEnabled.comment": "打开后破基岩开始工作，关闭即停。热键也会同步这个开关。"
 }

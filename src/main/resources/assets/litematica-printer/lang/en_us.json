@@ -543,5 +543,8 @@
   "litematica-printer.config.bedrockTrigger.comment": "Press to queue every configured region and start",
   "litematica-printer.tweaks.picker.cancel": "Cancel",
   "litematica-printer.tweaks.picker.confirm": "Confirm",
-  "litematica-printer.tweaks.picker.empty": "Nothing picked yet"
+  "litematica-printer.tweaks.picker.empty": "Nothing picked yet",
+  "litematica-printer.tweaks.group.bedrockSwitch": "Master switch",
+  "litematica-printer.config.bedrockMinerEnabled.name": "Enable bedrock miner",
+  "litematica-printer.config.bedrockMinerEnabled.comment": "Turns the bedrock miner on or off. The toggle hotkey keeps this in sync."
 }

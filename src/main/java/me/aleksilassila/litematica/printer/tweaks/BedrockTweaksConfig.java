@@ -40,6 +40,8 @@ public final class BedrockTweaksConfig {
         return o;
     }
 
+    public static final PrinterConfigOptions.BooleanOption ENABLED =
+            bool("bedrockMinerEnabled", false, "Master switch: turn the bedrock miner on.");
     public static final PrinterConfigOptions.BooleanOption DISABLE =
             bool("bedrockMinerDisable", false, "Turn the merged bedrock miner off.");
     public static final PrinterConfigOptions.BooleanOption FAST =
@@ -57,7 +59,7 @@ public final class BedrockTweaksConfig {
                     "Named regions the miner works on. One region name per line.");
 
     public static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
-            DISABLE, FAST, DEBUG, LIMIT_MAX, BLOCK_WHITELIST, REGIONS);
+            ENABLED, DISABLE, FAST, DEBUG, LIMIT_MAX, BLOCK_WHITELIST, REGIONS);
 
     private static Config pojo() {
         try {
@@ -73,6 +75,7 @@ public final class BedrockTweaksConfig {
         if (c == null) {
             return;
         }
+        ENABLED.setBooleanValue(com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance().isRunning());
         DISABLE.setBooleanValue(c.disable);
         FAST.setBooleanValue(c.fast);
         DEBUG.setBooleanValue(c.debug);
@@ -85,12 +88,22 @@ public final class BedrockTweaksConfig {
         REGIONS.setStrings(names);
     }
 
+    /** Mirrors the master switch onto the miner's own running flag. */
+    private static void syncRunning() {
+        var manager = com.github.bunnyi116.bedrockminer.task.TaskManager.getInstance();
+        boolean wanted = ENABLED.getBooleanValue();
+        if (manager.isRunning() != wanted) {
+            manager.setRunning(wanted);
+        }
+    }
+
     /** options -> POJO, called from the client tick. */
     public static void push() {
         Config c = pojo();
         if (c == null) {
             return;
         }
+        syncRunning();
         List<String> whitelist = BLOCK_WHITELIST.getStrings();
         boolean dirty = c.disable != DISABLE.getBooleanValue()
                 || c.fast != FAST.getBooleanValue()
