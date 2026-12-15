@@ -31,7 +31,7 @@ require(mainProjectVersion in versions) {
 val preprocessParentChain = mapOf(
     "1.21.11" to "26.1",
     "26.2" to "26.1",
-    "26.3" to "26.2"
+    "26.3" to "26.1"
 )
 
 fun expandWithPreprocessParents(requested: List<String>): List<String> {

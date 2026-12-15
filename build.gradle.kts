@@ -19,7 +19,9 @@ preprocess {
 
     mc12111.link(mc260100, file("versions/mapping-1.21.11-26.1.txt"))
     mc260200.link(mc260100, null)
-    mc260300.link(mc260200, null)
+    // 26.3 does not need 26.2's remapping table, so link it straight to the main node:
+    // going through 26.2 would drag 26.2's compile classpath into every 26.3 build.
+    mc260300.link(mc260100, null)
 
     // See https://github.com/Fallen-Breath/fabric-mod-template/blob/1d72d77a1c5ce0bf060c2501270298a12adab679/build.gradle#L55-L63
     for (node in getNodes()) {
