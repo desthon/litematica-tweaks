@@ -85,7 +85,7 @@ jobs:
       - name: Make gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build fabricWrapper subproject
+      - name: Build 26.3
         shell: bash
         env:
           CI_VALIDATION: ${{ github.event_name == 'push' && 'main' || inputs.validation || 'full' }}
@@ -95,7 +95,7 @@ jobs:
           if [[ "$tag" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]]; then
             export ORG_GRADLE_PROJECT_releaseTag="$tag"
           fi
-          ./gradlew :fabricWrapper:build -x jacocoTestCoverageVerification \
+          ./gradlew :26.3:build -x jacocoTestCoverageVerification \
             --init-script .github/scripts/ci-build.init.gradle "-PciValidation=$CI_VALIDATION" \
             --no-parallel --max-workers=2 --stacktrace --console=plain --profile
 
@@ -108,23 +108,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Delete wrapper sources jar
+      - name: Delete sources jar
         run: |
-          find fabricWrapper/build/libs/ -name "*-sources.jar" -delete
+          find versions/26.3/build/libs/ -name "*-sources.jar" -delete
 
-      - name: Capture versionpack
+      - name: Capture mod jar
         uses: actions/upload-artifact@v7
         with:
-          name: versionpack
-          path: fabricWrapper/build/libs/*.jar
+          name: mod-jar
+          path: versions/26.3/build/libs/*.jar
           if-no-files-found: error
           retention-days: 1
           archive: false
-
-      - name: Capture standalone version JARs
-        uses: actions/upload-artifact@v7
-        with:
-          name: version-jars
-          path: fabricWrapper/build/libs/jars/
-          if-no-files-found: error
-          retention-days: 1
