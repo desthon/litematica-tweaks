@@ -83,7 +83,8 @@ public final class QuickLitematicaVoidWarehouseMaterials {
     }
 
     private static void loadPrinterCache() throws ReflectiveOperationException {
-        if (!FabricLoader.getInstance().isModLoaded("litematica-printer")) {
+        if (!FabricLoader.getInstance().isModLoaded("litematica-printer")
+                && !FabricLoader.getInstance().isModLoaded("litematica-tweaks")) {
             return;
         }
         Class<?> type = Class.forName(PRINTER_CACHE_CLASS);

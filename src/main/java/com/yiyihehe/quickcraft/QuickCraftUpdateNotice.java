@@ -30,10 +30,16 @@ final class QuickCraftUpdateNotice {
             if (!checked) {
                 checked = true;
                 FabricLoader loader = FabricLoader.getInstance();
-                String minecraft = loader.getModContainer("minecraft").orElseThrow().getMetadata().getVersion()
-                        .getFriendlyString();
-                String installed = loader.getModContainer(QuickCraft.MOD_ID).orElseThrow().getMetadata().getVersion()
-                        .getFriendlyString();
+                // Merged into litematica-tweaks: there is no standalone quickcraft container,
+                // and comparing our version against QuickCraft's releases makes no sense.
+                var container = loader.getModContainer(QuickCraft.MOD_ID);
+                if (container.isEmpty()) {
+                    return;
+                }
+                String minecraft = loader.getModContainer("minecraft")
+                        .map(c -> c.getMetadata().getVersion().getFriendlyString())
+                        .orElse("");
+                String installed = container.get().getMetadata().getVersion().getFriendlyString();
                 Thread.ofPlatform().daemon(true).name("QuickCraft update notice").start(
                         () -> pending = fetch(minecraft, installed)
                 );
