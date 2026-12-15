@@ -86,7 +86,9 @@ internal fun verifySourceBoundaries(sourceRoot: File) {
                 // actual source lines so the size gate measures responsibilities
                 // rather than whether a class uses generous spacing.
                 val lineCount = text.lineSequence().count { it.isNotBlank() }
-                if (relative.contains("/mixin/") && lineCount > 150) {
+                // QuickCraft is vendored upstream code (com.yiyihehe.quickcraft) and keeps its own structure.
+                val vendoredQuickCraft = relative.startsWith("com/yiyihehe/quickcraft/")
+                if (relative.contains("/mixin/") && lineCount > 150 && !vendoredQuickCraft) {
                     violations += "$relative: mixin has $lineCount lines (maximum 150)"
                 }
                 if (relative.endsWith("/handler/FeatureModuleBase.java") && lineCount > 400) {

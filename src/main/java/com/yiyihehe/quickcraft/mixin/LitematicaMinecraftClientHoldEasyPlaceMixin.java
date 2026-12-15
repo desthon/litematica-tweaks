@@ -1,0 +1,37 @@
+package com.yiyihehe.quickcraft.mixin;
+
+import com.yiyihehe.quickcraft.QuickClientScreenAccess;
+import com.yiyihehe.quickcraft.config.QuickCraftConfigs;
+import com.yiyihehe.quickcraft.litematica.QuickLitematicaEasyPlaceAccess;
+import com.yiyihehe.quickcraft.litematica.QuickLitematicaEasyPlaceInteractions;
+import fi.dy.masa.litematica.config.Configs;
+import fi.dy.masa.litematica.data.DataManager;
+import fi.dy.masa.litematica.tool.ToolMode;
+import net.minecraft.client.Minecraft;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * QuickCraft 开关启用后，每个客户端 tick 持续触发 Litematica 轻松放置。
+ */
+@Mixin(Minecraft.class)
+public abstract class LitematicaMinecraftClientHoldEasyPlaceMixin {
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void quickcraft$holdEasyPlace(CallbackInfo ci) {
+        Minecraft client = (Minecraft) (Object) this;
+
+        if (!QuickCraftConfigs.isHoldEasyPlaceEnabled()
+                || QuickClientScreenAccess.currentScreen(client) != null
+                || client.player == null
+                || client.level == null
+                || !Configs.Generic.EASY_PLACE_MODE.getBooleanValue()
+                || DataManager.getToolMode() == ToolMode.REBUILD
+                || QuickLitematicaEasyPlaceInteractions.shouldAllowVanillaUse(client)) {
+            return;
+        }
+
+        QuickLitematicaEasyPlaceAccess.triggerHoldEasyPlace(client);
+    }
+}

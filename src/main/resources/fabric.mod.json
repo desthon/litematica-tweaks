@@ -21,14 +21,37 @@
   "entrypoints": {
     "main": [
       "me.aleksilassila.litematica.printer.LitematicaPrinterMod",
-      "com.github.bunnyi116.bedrockminer.BedrockMiner"
+      "com.github.bunnyi116.bedrockminer.BedrockMiner",
+      "com.yiyihehe.quickcraft.QuickCraft"
     ],
     "client": [
       "me.aleksilassila.litematica.printer.LitematicaPrinterMod",
-      "me.aleksilassila.litematica.printer.tweaks.LitematicaAutoIgniteMod"
+      "me.aleksilassila.litematica.printer.tweaks.LitematicaAutoIgniteMod",
+      "com.yiyihehe.quickcraft.crafting.QuickCraftWorkbench",
+      "com.yiyihehe.quickcraft.crafting.QuickCraftWorkbenchShulkerCraft",
+      "com.yiyihehe.quickcraft.crafting.QuickCraftStonecutter",
+      "com.yiyihehe.quickcraft.crafting.QuickCraftBackpack",
+      "com.yiyihehe.quickcraft.crafting.QuickCraftAnvilRename",
+      "com.yiyihehe.quickcraft.QuickTransfer",
+      "com.yiyihehe.quickcraft.QuickThrow",
+      "com.yiyihehe.quickcraft.QuickSort",
+      "com.yiyihehe.quickcraft.QuickTrade",
+      "com.yiyihehe.quickcraft.QuickStash",
+      "com.yiyihehe.quickcraft.QuickFillContainer",
+      "com.yiyihehe.quickcraft.QuickClearContainer",
+      "com.yiyihehe.quickcraft.QuickBeacon",
+      "com.yiyihehe.quickcraft.QuickContainerLock",
+      "com.yiyihehe.quickcraft.QuickContainerCopy",
+      "com.yiyihehe.quickcraft.QuickMaterialCollector",
+      "com.yiyihehe.quickcraft.QuickLitematicaClient",
+      "com.yiyihehe.quickcraft.QuickCrossBoxSort"
     ],
     "modmenu": [
-      "me.aleksilassila.litematica.printer.config.ModMenu"
+      "me.aleksilassila.litematica.printer.config.ModMenu",
+      "com.yiyihehe.quickcraft.gui.QuickCraftModMenuIntegration"
+    ],
+    "mm:early_risers": [
+      "com.yiyihehe.quickcraft.litematica.QuickLitematicaContainerVerifier${'$'}EarlyRiser"
     ]
   },
   "mixins": [
@@ -36,7 +59,8 @@
     "litematica-printer.litematica.mixins.json",
     "litematica-printer.malilib.mixins.json",
     "litematica-printer.optional.mixins.json",
-    "bedrockminer.mixins.json"
+    "bedrockminer.mixins.json",
+    "quickcraft.mixins.json"
   ],
   "depends": {
     "minecraft": "${minecraft_dependency}",
@@ -51,4 +75,3 @@
     }
   }
 }
-

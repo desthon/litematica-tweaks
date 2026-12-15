@@ -37,8 +37,11 @@ This is a fork of [Yur1Ca/litematica-printer](https://github.com/Yur1Ca/litemati
 
 Set `TARGET_MC_VERSIONS` to limit which Minecraft versions get built. Requires JDK 25.
 
+
+**QuickCraft** — [qk-yiyihehe/quickcraft](https://github.com/qk-yiyihehe/quickcraft) (MIT) is merged in. Its config screen stays under its own ModMenu entry; quick crafting, auto shulker restock, auto material collection and container highlights are all reachable there.
+
 ## License
 
 AGPL-3.0. See [LICENSE.md](LICENSE.md).
 
-Upstream: [Yur1Ca/litematica-printer](https://github.com/Yur1Ca/litematica-printer) by aleksilassila, zhaixianyu, BlinkWhite and Yur1Ca. Bedrock miner by bunnyi116.
+Upstream: [Yur1Ca/litematica-printer](https://github.com/Yur1Ca/litematica-printer) by aleksilassila, zhaixianyu, BlinkWhite and Yur1Ca. Bedrock miner by bunnyi116. QuickCraft by yiyihehe.

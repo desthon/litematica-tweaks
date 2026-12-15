@@ -36,7 +36,7 @@ repositories {
 
     strictMaven("https://maven.terraformersmc.com/releases", "com.terraformersmc")  // ModMenu
     strictMaven("https://maven.nucleoid.xyz", "eu.pb4") // ModMenu依赖TextPlaceholderAPI
-    strictMaven("https://jitpack.io")
+    strictMaven("https://jitpack.io", "com.github.Chocohead")
 }
 
 fun masaDependency(mod: String): String {
@@ -97,6 +97,11 @@ dependencies {
     add("include", pinyin)
 
     add(modImplementation, modMenuDependency)
+
+    // Fabric-ASM (QuickCraft early riser)
+    val fabricAsm = "com.github.Chocohead:Fabric-ASM:v2.3"
+    add(modImplementation, fabricAsm)
+    add("include", fabricAsm)
 
     // masa
     add(modImplementation, malilibDependency)

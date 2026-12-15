@@ -37,8 +37,11 @@
 
 用 `TARGET_MC_VERSIONS` 限定要构建的 Minecraft 版本。需要 JDK 25。
 
+
+**QuickCraft** —— 并入 [qk-yiyihehe/quickcraft](https://github.com/qk-yiyihehe/quickcraft)（MIT）。它的配置界面仍走自己的 ModMenu 入口；快捷合成、自动潜影盒补货、自动收集投影材料、容器高亮都在那边开启。
+
 ## 许可
 
 AGPL-3.0，见 [LICENSE.md](LICENSE.md)。
 
-上游：[Yur1Ca/litematica-printer](https://github.com/Yur1Ca/litematica-printer)，作者 aleksilassila、zhaixianyu、BlinkWhite、Yur1Ca。破基岩模块作者 bunnyi116。
+上游：[Yur1Ca/litematica-printer](https://github.com/Yur1Ca/litematica-printer)，作者 aleksilassila、zhaixianyu、BlinkWhite、Yur1Ca。破基岩模块作者 bunnyi116。QuickCraft 作者 yiyihehe。
