@@ -9,6 +9,8 @@ import fi.dy.masa.litematica.util.PositionUtils;
 import fi.dy.masa.malilib.util.position.LayerRange;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -64,6 +66,12 @@ public class LitematicaAutoIgniteMod implements ClientModInitializer {
         LOGGER.info("Litematica Auto Ignite loaded as part of Litematica Printer");
         AutoIgniteConfig.load();
 
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof AbstractContainerScreen<?> containerScreen) {
+                ChestFinder.onScreenOpened(containerScreen);
+            }
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || client.level == null || client.gameMode == null) {
                 return;
@@ -87,6 +95,7 @@ public class LitematicaAutoIgniteMod implements ClientModInitializer {
         slowTickCounter = (slowTickCounter + 1) % SLOW_SCAN_DIVISOR;
 
         BedrockTweaksConfig.push();
+        ChestFinder.tick(client);
 
         if (AutoIgniteConfig.extinguish()) {
             tryExtinguish(client);

@@ -517,6 +517,7 @@
   "litematica-printer.tweaks.tab.bedrock": "Bedrock",
   "litematica-printer.tweaks.tab.equivalent": "Equivalent",
   "litematica-printer.tweaks.tab.automation": "Automation",
+  "litematica-printer.tweaks.tab.materials": "Materials",
   "litematica-printer.tweaks.group.bedrockTrigger": "Trigger and pacing",
   "litematica-printer.tweaks.group.bedrockTargets": "Target blocks and regions",
   "litematica-printer.tweaks.group.equivalentSwitch": "Master switch",

@@ -81,6 +81,11 @@ public final class AutoIgniteConfig {
                     "minecraft:oak_slab=minecraft:spruce_slab,minecraft:cobblestone_slab"),
                     "Explicit map, one entry per line: required=candidate,candidate");
 
+    public static final PrinterConfigOptions.BooleanOption CHEST_FINDER_ENABLED =
+            bool("chestFinderEnabled", false, "Highlight nearby containers that hold a material the printer is missing.");
+    public static final PrinterConfigOptions.IntegerOption CHEST_FINDER_RADIUS =
+            integer("chestFinderRadius", 32, 4, 128, "Radius searched for containers holding missing materials.");
+
     public static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
             ENABLED,
             RESPECT_LAYER_RANGE,
@@ -92,7 +97,9 @@ public final class AutoIgniteConfig {
             EAT_THRESHOLD,
             EQUIVALENT_ENABLED,
             EQUIVALENT_FAMILIES,
-            EQUIVALENT_CUSTOM);
+            EQUIVALENT_CUSTOM,
+            CHEST_FINDER_ENABLED,
+            CHEST_FINDER_RADIUS);
 
     public static boolean enabled() {
         return ENABLED.getBooleanValue();
@@ -136,6 +143,14 @@ public final class AutoIgniteConfig {
 
     public static java.util.List<String> equivalentCustom() {
         return EQUIVALENT_CUSTOM.getStrings();
+    }
+
+    public static boolean chestFinderEnabled() {
+        return CHEST_FINDER_ENABLED.getBooleanValue();
+    }
+
+    public static int chestFinderRadius() {
+        return CHEST_FINDER_RADIUS.getIntegerValue();
     }
 
     public static void load() {

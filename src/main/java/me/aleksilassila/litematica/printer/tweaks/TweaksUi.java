@@ -78,7 +78,8 @@ public class TweaksUi extends GuiConfigsBase {
     public enum Tab {
         BEDROCK("bedrock"),
         EQUIVALENT("equivalent"),
-        AUTOMATION("automation");
+        AUTOMATION("automation"),
+        MATERIALS("materials");
 
         private final String key;
 
@@ -118,6 +119,10 @@ public class TweaksUi extends GuiConfigsBase {
                                         AutoIgniteConfig.EXTINGUISH_RADIUS)),
                         new Group(I18n.of("tweaks.group.autoEat").getName().getString(),
                                 List.of(AutoIgniteConfig.AUTO_EAT, AutoIgniteConfig.EAT_THRESHOLD)));
+                case MATERIALS -> List.of(
+                        new Group(I18n.of("tweaks.group.chestFinder").getName().getString(),
+                                List.of(AutoIgniteConfig.CHEST_FINDER_ENABLED,
+                                        AutoIgniteConfig.CHEST_FINDER_RADIUS)));
             };
         }
     }

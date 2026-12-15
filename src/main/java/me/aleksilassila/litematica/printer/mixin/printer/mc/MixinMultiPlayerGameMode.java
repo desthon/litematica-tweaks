@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Thin Minecraft field bridge. Mining policy and state transitions live outside the Mixin. */
 // Priority rationale: the port must observe Tweakeroo/Litematica's final interaction decision;
@@ -62,6 +63,12 @@ public abstract class MixinMultiPlayerGameMode implements MultiPlayerGameModeExt
     //#endif
     private void printer$guardContainerSyncInput(CallbackInfo ci) {
         if (RuntimeAccess.get().containerSync().guardManualInput()) ci.cancel();
+    }
+
+    @Inject(method = "useItemOn", at = @At("HEAD"))
+    private void printer$rememberContainerClick(LocalPlayer player, InteractionHand hand, BlockHitResult hit,
+                                               CallbackInfoReturnable<InteractionResult> cir) {
+        me.aleksilassila.litematica.printer.tweaks.ChestFinder.noteClick(hit.getBlockPos());
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
