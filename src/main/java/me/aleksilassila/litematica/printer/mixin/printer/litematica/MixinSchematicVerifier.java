@@ -7,6 +7,7 @@ import me.aleksilassila.litematica.printer.tweaks.BlockEquivalence;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = SchematicVerifier.class, remap = false)
 public abstract class MixinSchematicVerifier {
     @Shadow private ClientLevel worldClient;
-    @Shadow private Object2IntOpenHashMap<BlockState> correctStateCounts;
+    @Shadow @Final private Object2IntOpenHashMap<BlockState> correctStateCounts;
     @Shadow private int correctStatesCount;
 
     @Inject(method = "checkBlockStates", at = @At("HEAD"), cancellable = true)

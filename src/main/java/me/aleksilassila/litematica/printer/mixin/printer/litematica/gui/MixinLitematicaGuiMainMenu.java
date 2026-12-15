@@ -24,7 +24,8 @@ public abstract class MixinLitematicaGuiMainMenu extends GuiBase {
         final int x = width + 12 + 20;
         int y = 30 + 22;
         createPrinterSettingsButton(x, y, width, ButtonType.PRINTER_SETTINGS);
-        createPrinterSettingsButton(x, y + 22, width, ButtonType.TWEAKS);
+        // y+22 (74) is where QuickCraft puts its schematic folder button; skip that row.
+        createPrinterSettingsButton(x, y + 44, width, ButtonType.TWEAKS);
     }
 
     @Unique

@@ -3,6 +3,7 @@ package me.aleksilassila.litematica.printer.tweaks;
 import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
+import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
 import fi.dy.masa.litematica.gui.GuiMainMenu;
 import me.aleksilassila.litematica.printer.I18n;
 import me.aleksilassila.litematica.printer.Reference;
@@ -55,8 +56,35 @@ public class TweaksUi extends GuiConfigsBase {
 
     /** Rebuilds the list after a setting or tab change. */
     public void reset() {
+        this.flushPendingSettings();
         reCreateListWidget();
         this.initGui();
+    }
+
+    /** Persists the tweak options: they live outside the printer config file. */
+    @Override
+    protected void onSettingsChanged() {
+        super.onSettingsChanged();
+        AutoIgniteConfig.save();
+        BedrockTweaksConfig.push();
+    }
+
+    @Override
+    public void removed() {
+        this.flushPendingSettings();
+        super.removed();
+        AutoIgniteConfig.save();
+        BedrockTweaksConfig.push();
+    }
+
+    private void flushPendingSettings() {
+        if (this.getListWidget() instanceof WidgetListConfigOptions list) {
+            list.applyPendingModifications();
+            if (list.wereConfigsModified()) {
+                this.onSettingsChanged();
+                list.clearConfigsModifiedFlag();
+            }
+        }
     }
 
     @Override
