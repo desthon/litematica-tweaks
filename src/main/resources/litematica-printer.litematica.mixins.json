@@ -20,6 +20,7 @@
   ],
   "client": [
     "printer.litematica.MixinSchematicPlacementManager",
+    "printer.litematica.MixinSchematicVerifier",
     "printer.litematica.gui.MixinLitematicaGuiMainMenu"
   ],
   "injectors": {

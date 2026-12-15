@@ -3,6 +3,8 @@ package me.aleksilassila.litematica.printer.mixin.printer.litematica;
 import com.llamalad7.mixinextras.sugar.Local;
 import fi.dy.masa.litematica.render.schematic.ChunkCacheSchematic;
 import fi.dy.masa.litematica.render.schematic.ChunkRendererSchematicVbo;
+import fi.dy.masa.litematica.util.OverlayType;
+import me.aleksilassila.litematica.printer.tweaks.BlockEquivalence;
 import me.aleksilassila.litematica.printer.config.Configs;
 import me.aleksilassila.litematica.printer.mixin_extension.InventoryAvailabilityRenderExtension;
 import me.aleksilassila.litematica.printer.runtime.RuntimeAccess;
@@ -15,6 +17,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Filters schematic blocks during mesh construction without binding to a version-specific signature. */
 @Mixin(value = ChunkRendererSchematicVbo.class, remap = false)
@@ -39,6 +42,15 @@ public abstract class MixinChunkRendererSchematicVbo implements InventoryAvailab
         Item item = stateSchematic.getBlock().asItem();
         if (!RuntimeAccess.get().inventoryAvailability().isAvailable(item)) {
             ci.cancel();
+        }
+    }
+
+    /** An equivalent substitute is not a wrong block: drop the red overlay tint. */
+    @Inject(method = "getOverlayType", at = @At("HEAD"), cancellable = true)
+    private void litematicaPrinter$acceptEquivalentOverlay(BlockState stateSchematic, BlockState stateClient,
+                                                           CallbackInfoReturnable<OverlayType> cir) {
+        if (BlockEquivalence.isEquivalent(stateSchematic, stateClient)) {
+            cir.setReturnValue(OverlayType.NONE);
         }
     }
 

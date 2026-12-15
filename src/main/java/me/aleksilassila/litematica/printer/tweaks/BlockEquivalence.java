@@ -68,6 +68,39 @@ public final class BlockEquivalence {
         return substitute == null ? required : transfer(required, substitute);
     }
 
+    /**
+     * True when the world block is one of the acceptable equivalents for the schematic block.
+     * Used by the display paths (schematic overlay and verifier) so a substituted block is
+     * not painted as a wrong block.
+     */
+    public static boolean isEquivalent(BlockState schematic, BlockState client) {
+        if (!AutoIgniteConfig.equivalentEnabled() || schematic == null || client == null
+                || schematic.isAir() || client.isAir()) {
+            return false;
+        }
+        Block target = schematic.getBlock();
+        Block actual = client.getBlock();
+        if (target == actual) {
+            return false;
+        }
+        if (!isCandidate(target, actual)) {
+            return false;
+        }
+        return transfer(schematic, actual).equals(client);
+    }
+
+    private static boolean isCandidate(Block target, Block actual) {
+        if (customCandidates(target).contains(actual)) {
+            return true;
+        }
+        for (TagKey<Block> family : families()) {
+            if (target.defaultBlockState().is(family) && actual.defaultBlockState().is(family)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static void refreshCarried(Minecraft client) {
         int now = client.player.tickCount;
         if (now == carriedTick) {
